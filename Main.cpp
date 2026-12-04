@@ -22,7 +22,29 @@ public:
     string getItem() const { return item; }
     float getPrice() const { return price; }
 };
+struct rewards {
+    float total = 0.0;
+    int points = 0;
+    int coupons = 0;
+    void addP(float amnt) {
+        if (amnt <=0.0) return;
+        total += amnt;
+        int updPoints = static_cast<int>(total/5.0);
+        if (updPoints > points) {
+            int newPoints = updPoints - points;
+            points =updPoints;
+        }
+        int updCoupons = static_cast<int>(total / 70.0f);
+        if (updCoupons > coupons) {
+            int newCoupons = updCoupons - coupons;
+            coupons = updCoupons;
+        }
+    }
+    int getTotalCV() const {
+        return coupons * 5;
+    }
 
+};
 int main() {
     // appetizers
     menu bloom("Bloomin' Onion", 1920, 10.99);
@@ -62,7 +84,7 @@ int main() {
     menu fountain("Fountain Drink", 0, 3.99);
     menu flav_lemotea("Flavored Lemonade or Tea", 0, 4.99);
     menu gallong("Gallon of Tea or Lemonade", 0, 7.99);
-    
+
     ifstream inputFile("menu.txt");
     if (!inputFile.is_open()) {
         cerr << "Could not find or open menu.txt!" << endl;
@@ -84,15 +106,17 @@ int main() {
         {21, thunder}, {22, lg_cake}, {23, carrot}, {24, skillet_cookie},
         {25, fountain}, {26, flav_lemotea}, {27, gallong}
     };
-    
+
     vector<menu> customerOrder;
+    rewards user;
     int choice;
     cout << "\nEnter ITC to add to your order (type '0' to finish):\n";
+
     while (true) {
         cout << "> ";
         if (!(cin >> choice)) {
             if (cin.eof()) break;
-            cout << "Invalid input. Please enter a number.\n";
+            cout << "Invalid input. Please enter a number." << endl;
             cin.clear();
             cin.ignore(10000, '\n');
             continue;
@@ -100,20 +124,22 @@ int main() {
         if (choice == 0) {
             break;
         }
+
         auto it = menuLookup.find(choice);
         if (it != menuLookup.end()) {
             customerOrder.push_back(it->second);
             cout << "Added! ";
             it->second.display();
+            user.addP(it->second.getPrice());
         } else {
-            cout << "Item number not found. Try again.\n";
+            cout << "Item number not found. Try again." << endl;
         }
     }
 
     float totalPrice = 0.0f;
     cout << "\n -Your Final Order- \n";
     if (customerOrder.empty()) {
-        cout << "No items were ordered.\n";
+        cout << "No items were ordered."<< endl;
     } else {
         for (const menu& m : customerOrder) {
             cout << m.getItem() << " - $" << m.getPrice() << endl;
@@ -121,6 +147,9 @@ int main() {
         }
         cout << "------------------------\n";
         cout << "Total Price: $" << totalPrice << endl;
+        cout << "Points Earned: " << user.points << endl;
+        cout << "Coupons Earned: " << user.coupons << "($ " << user.getTotalCV()
+         << " total value)" << endl;
     }
 
     return 0;
