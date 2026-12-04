@@ -114,13 +114,14 @@ int main() {
 
     while (true) {
         cout << "> ";
-        if (!(cin >> choice)) {
+        if (!(cin >> choice) || cin.peek() != '\n') {
             if (cin.eof()) break;
             cout << "Invalid input. Please enter a number." << endl;
             cin.clear();
             cin.ignore(10000, '\n');
             continue;
         }
+        cin.ignore(10000, '\n');
         if (choice == 0) {
             break;
         }
