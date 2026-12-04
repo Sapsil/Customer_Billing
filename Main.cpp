@@ -1,4 +1,9 @@
 #include <iostream>
+#include <vector>
+#include <string>
+#include <fstream>
+#include <map>
+
 using namespace std;
 
 class menu {
@@ -7,50 +12,122 @@ class menu {
     float price;
 public:
     menu(string i, int c, float p) {
-        item=i;
-        cal=c;
-        price=p;
+        item = i;
+        cal = c;
+        price = p;
     }
     void display() {
-    cout<<item<<", "<<cal<<" cal, $"<<price<<endl;
-  }
+        cout << item << ", " << cal << " cal, $" << price << endl;
+    }
+    string getItem() const { return item; }
+    float getPrice() const { return price; }
 };
 
 int main() {
-  // appetizers
-  menu bloom("Bloomin' Onion", 1920, 10.99);
-  menu cheese("Cheese Fries", 2860, 13.79);
-  menu spin_dip("3 Cheese Spinach Dip", 680, 7.99);
-  menu mozzie("Fried Mozzarella Sticks", 920, 9.99);
-  // entrees
-  menu sirloin("8oz Sirloin", 400, 20.79);
-  menu filet("8oz Filet", 570, 34.29);
-  menu strip("New York Strip", 880, 26.49);
-  menu ribeye("Rockhampton Ribeye", 1030, 29.99);
-  menu alice("Alice Springs Chicken", 910, 21.79);
-  menu tenders("Chicken Tenders", 1000, 18.99);
-  menu salmon("Perfectly Grilled Salmon", 600, 26.99);
-  // sides
-  menu cup_pot("Potato Soup", 250, 4.99);
-  menu fo_crock("French Onion Soup", 410, 7.99);
-  menu chili("Tasmanian Chili", 200, 4.99);
-  menu salad("Side Salad", 0, 4.99);
-  menu premium_sal("Premium Side Salad", 0, 5.99);
-  // more sides
-  menu fries("Side Fries", 500, 3.99);
-  menu pot("Loaded Baked Potato", 440, 3.99);
-  menu swt_pot("Loaded Sweet Potato", 410, 3.99);
-  menu stk_mac("Steakhouse Mac N Cheese", 870, 5.99);
-  // desserts
-  menu thunder("Chocolate Thunder from Down Under", 800, 11.29);
-  menu lg_cake("New York-Style Cheesecake", 940, 9.99);
-  menu carrot("Triple-Layer Carrot Cake", 1100, 9.99);
-  menu skillet_cookie("Chocolate Chip Cookie Skillet", 820, 9.99);
-  // drinks... idk calorie count varies so I put zero
-  menu fountain("Fountain Drink", 0, 3.99);
-  menu flav_lemotea("Flavored Lemonade or Tea", 0, 4.99);
-  menu gallong("Gallon of Tea or Lemonade", 0, 7.99);
+    // appetizers
+    menu bloom("Bloomin' Onion", 1920, 10.99);
+    menu cheese("Cheese Fries", 2860, 13.79);
+    menu spin_dip("3 Cheese Spinach Dip", 680, 7.99);
+    menu mozzie("Fried Mozzarella Sticks", 920, 9.99);
 
-  return 0;
+    // entrees
+    menu sirloin("8oz Sirloin", 400, 20.79);
+    menu filet("8oz Filet", 570, 34.29);
+    menu strip("New York Strip", 880, 26.49);
+    menu ribeye("Rockhampton Ribeye", 1030, 29.99);
+    menu alice("Alice Springs Chicken", 910, 21.79);
+    menu tenders("Chicken Tenders", 1000, 18.99);
+    menu salmon("Perfectly Grilled Salmon", 600, 26.99);
 
+    // sides
+    menu cup_pot("Potato Soup", 250, 4.99);
+    menu fo_crock("French Onion Soup", 410, 7.99);
+    menu chili("Tasmanian Chili", 200, 4.99);
+    menu salad("Side Salad", 0, 4.99);
+    menu premium_sal("Premium Side Salad", 0, 5.99);
+
+    // more sides
+    menu fries("Side Fries", 500, 3.99);
+    menu pot("Loaded Baked Potato", 440, 3.99);
+    menu swt_pot("Loaded Sweet Potato", 410, 3.99);
+    menu stk_mac("Steakhouse Mac N Cheese", 870, 5.99);
+
+    // desserts
+    menu thunder("Chocolate Thunder from Down Under", 800, 11.29);
+    menu lg_cake("New York-Style Cheesecake", 940, 9.99);
+    menu carrot("Triple-Layer Carrot Cake", 1100, 9.99);
+    menu skillet_cookie("Chocolate Chip Cookie Skillet", 820, 9.99);
+
+    // drinks
+    menu fountain("Fountain Drink", 0, 3.99);
+    menu flav_lemotea("Flavored Lemonade or Tea", 0, 4.99);
+    menu gallong("Gallon of Tea or Lemonade", 0, 7.99);
+
+    // 1. Read and display menu.txt as-is
+    ifstream inputFile("menu.txt");
+    if (!inputFile.is_open()) {
+        cerr << "Could not find or open menu.txt!" << endl;
+        return 1;
+    }
+
+    string line;
+    while (getline(inputFile, line)) {
+        cout << line << endl;
+    }
+    inputFile.close();
+
+    // 2. Map ITC numbers to menu objects
+    map<int, menu> menuLookup = {
+        {1, bloom}, {2, cheese}, {3, spin_dip}, {4, mozzie},
+        {5, sirloin}, {6, filet}, {7, strip}, {8, ribeye},
+        {9, alice}, {10, tenders}, {11, salmon},
+        {12, cup_pot}, {13, fo_crock}, {14, chili}, {15, salad}, {16, premium_sal},
+        {17, fries}, {18, pot}, {19, swt_pot}, {20, stk_mac},
+        {21, thunder}, {22, lg_cake}, {23, carrot}, {24, skillet_cookie},
+        {25, fountain}, {26, flav_lemotea}, {27, gallong}
+    };
+
+    // 3. Take customer order
+    vector<menu> customerOrder;
+    int choice;
+    cout << "\nEnter ITC to add to your order (type '0' to finish):\n";
+
+    while (true) {
+        cout << "> ";
+        if (!(cin >> choice)) {
+            if (cin.eof()) break;
+            cout << "Invalid input. Please enter a number.\n";
+            cin.clear();
+            cin.ignore(10000, '\n');
+            continue;
+        }
+        if (choice == 0) {
+            break;
+        }
+
+        auto it = menuLookup.find(choice);
+        if (it != menuLookup.end()) {
+            customerOrder.push_back(it->second);
+            cout << "Added! ";
+            it->second.display();
+        } else {
+            cout << "Item number not found. Try again.\n";
+        }
+    }
+
+    // 4. Print final receipt
+    float totalPrice = 0.0f;
+    cout << "\n -Your Final Order- \n";
+    if (customerOrder.empty()) {
+        cout << "No items were ordered.\n";
+    } else {
+        for (const menu& m : customerOrder) {
+            cout << m.getItem() << " - $" << m.getPrice() << endl;
+            totalPrice += m.getPrice();
+        }
+        cout << "------------------------\n";
+        cout << "Total Price: $" << totalPrice << endl;
+    }
+
+    return 0;
 }
