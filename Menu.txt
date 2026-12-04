@@ -1,0 +1,32 @@
+Appetizers:
+   ITC(1)Bloomin' Onion, c1920, $10.99
+   ITC(2)Cheese Fries c2860, 13.79
+   ITC(3)3 Cheese Spinach Dip c680, $7.99
+   ITC(4) Fried Mozzarella Sticks c920, $9.99
+Entrees
+   ITC(5) 8oz Sirloin, c400, $20.79
+   ITC(6) 8oz Filet, c570, $34.29
+   ITC(7) New York Strip, c880, $26.49
+   ITC(8)Rockhampton Ribeye, c1030, $29.99
+   ITC(9)Alice Springs Chicken, c910, $21.79
+   ITC(10)Chicken Tenders, c1000, $18.99
+   ITC(11)Perfectly Grilled Salmon, c600, $26.99
+Sides
+   ITC(12)Potato Soup, c250, $4.99
+   ITC(13)French Onion Soup, c410, $7.99
+   ITC(14)Tasmanian Chili, c200, $4.99
+   ITC(15)Side Salad, c0, $4.99
+   ITC(16)Premium Side Salad, c0, $5.99
+   ITC(17)Side Fries, c500, $3.99
+   ITC(18)Loaded Baked Potato, c440, $3.99
+   ITC(19)Loaded Sweet Potato, c410, $3.99
+   ITC(20)Steakhouse Mac N Cheese, c870, $5.99
+Desserts
+   ITC(21)Chocolate Thunder from Down Under, c800, $11.29
+   ITC(22)New York-Style Cheesecake, c940, $9.99
+   ITC(23)Triple-Layer Carrot Cake, c1100, $9.99
+   ITC(24)Chocolate Chip Cookie Skillet, c820, $9.99
+Drinks
+   ITC(25)Fountain Drink, c0, $3.99
+   ITC(26)Flavored Lemonade or Tea, c0, $4.99
+   ITC(27)Gallon of Tea or Lemonade, c0, $7.99
