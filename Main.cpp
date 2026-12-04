@@ -62,8 +62,7 @@ int main() {
     menu fountain("Fountain Drink", 0, 3.99);
     menu flav_lemotea("Flavored Lemonade or Tea", 0, 4.99);
     menu gallong("Gallon of Tea or Lemonade", 0, 7.99);
-
-    // 1. Read and display menu.txt as-is
+    
     ifstream inputFile("menu.txt");
     if (!inputFile.is_open()) {
         cerr << "Could not find or open menu.txt!" << endl;
@@ -76,7 +75,6 @@ int main() {
     }
     inputFile.close();
 
-    // 2. Map ITC numbers to menu objects
     map<int, menu> menuLookup = {
         {1, bloom}, {2, cheese}, {3, spin_dip}, {4, mozzie},
         {5, sirloin}, {6, filet}, {7, strip}, {8, ribeye},
@@ -86,12 +84,10 @@ int main() {
         {21, thunder}, {22, lg_cake}, {23, carrot}, {24, skillet_cookie},
         {25, fountain}, {26, flav_lemotea}, {27, gallong}
     };
-
-    // 3. Take customer order
+    
     vector<menu> customerOrder;
     int choice;
     cout << "\nEnter ITC to add to your order (type '0' to finish):\n";
-
     while (true) {
         cout << "> ";
         if (!(cin >> choice)) {
@@ -104,7 +100,6 @@ int main() {
         if (choice == 0) {
             break;
         }
-
         auto it = menuLookup.find(choice);
         if (it != menuLookup.end()) {
             customerOrder.push_back(it->second);
@@ -115,7 +110,6 @@ int main() {
         }
     }
 
-    // 4. Print final receipt
     float totalPrice = 0.0f;
     cout << "\n -Your Final Order- \n";
     if (customerOrder.empty()) {
